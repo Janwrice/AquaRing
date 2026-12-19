@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Aqua Ring · 水中套圈圈</title>
+  <link rel="stylesheet" href="shell.css">
+</head>
+<body>
+  <div class="sun"></div>
+  <main id="toy" aria-label="水中套圈圈游戏机">
+    <div class="screw tl"></div><div class="screw tr"></div>
+    <div class="screw bl"></div><div class="screw br"></div>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 60 40" width="59" height="40" aria-hidden="true">
+          <defs><clipPath id="sun"><path d="M3 22 Q12 15 25 20 T57 19 V0 H3Z"/></clipPath></defs>
+          <circle clip-path="url(#sun)" fill="#f87131" cx="31" cy="19" r="17"/>
+          <path fill="#03898b" d="M5 23 Q14 18 28 23 Q42 28 58 21 L55 28 Q44 34 28 29 Q13 24 2 30Z"/>
+          <path fill="#005d71" d="M2 32 Q14 27 29 32 T54 31 L51 36 Q42 41 28 37 T0 37Z"/>
+        </svg>
+        <h1>AQUA RING</h1>
+        <span class="cn">水中套圈圈</span>
+      </div>
+      <nav aria-label="选项">
+        <button id="audio" title="音效开关 (M)" aria-label="音效" aria-pressed="true">
+          <svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Z" fill="currentColor"/><path class="on" d="M16 8.5q3 3.5 0 7M19 5q6 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="pause" title="暂停 / 继续 (空格)" aria-label="暂停" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path class="off" stroke-width="4.5" d="M8 5v14m8-14v14"/><path class="on" d="M6 4v16l13-8Z" fill="currentColor"/></svg>
+        </button>
+        <button id="reset" title="重新开始 (R)" aria-label="重新开始">
+          <svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1.3 7M4 4v6h6"/></svg>
+        </button>
+      </nav>
+    </header>
+    <div class="bezel">
+      <div class="window">
+        <canvas id="sea" width="1524" height="708" aria-label="用 F 和 J 喷水，让所有彩圈落在套杆上"></canvas>
+        <canvas id="effects" width="1524" height="708"></canvas>
+        <div class="lens"></div>
+        <div id="cover" hidden>
+          <div class="dialog">
+            <svg viewBox="0 0 60 36"><path d="M3 12q6-8 13 0t13 0t13 0t13 0M3 24q6-8 13 0t13 0t13 0t13 0" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
+            <h2 id="result">已暂停</h2><p id="summary"></p>
+            <button id="resume">继续游戏</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grip left"></div><div class="grip right"></div>
+    <div class="socket left">
+      <button class="pump" id="left" aria-label="左侧喷水 (F)" aria-pressed="false"><span>F</span></button>
+    </div>
+    <div class="socket right">
+      <button class="pump" id="right" aria-label="右侧喷水 (J)" aria-pressed="false"><span>J</span></button>
+    </div>
+    <section class="panel" aria-label="计分板">
+      <div class="lcd">
+        <div class="value">
+          <svg class="meter" width="31" height="30" viewBox="0 0 32 30" aria-label="套中">
+            <path d="M16 3v14m0 7v3M5 27h22" stroke-width="3.5"/>
+            <path d="M11 11C-8 16 6 21 16 21s24-5 5-10"/>
+          </svg>
+          <output id="score" aria-live="polite"></output>
+          <i></i><div id="total"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="value">
+          <svg class="meter" viewBox="0 0 28 30" width="25" height="27" aria-label="用时">
+            <circle cx="14" cy="17" r="10.5"/><path d="M11 2h6M14 12v5l3 2M24 6l-2 2"/>
+          </svg>
+          <output id="time"></output>
+        </div>
+      </div>
+    </section>
+    <div id="hint">点按喷水<span>·</span>长按持续喷水</div>
+  </main>
+  <script type="module" src="./play.js"></script>
+</body></html>

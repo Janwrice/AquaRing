@@ -1,0 +1,22 @@
+[package]
+name = "aqua-ring"
+version = "1.0.0"
+description = "Aqua Ring • 水中套圈圈"
+edition = "2021"
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.8", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+serde = { version = "1", features = ["derive"] }
+rapier3d = { version = "0.23.1", features = ["simd-stable"] }
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+strip = true
+opt-level = 2
